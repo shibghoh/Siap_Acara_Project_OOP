@@ -2,9 +2,10 @@ import json
 from dataclasses import asdict, fields
 from datetime import date
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 import pandas as pd
 
-from models import Paket, PerlengkapanTambahan, Pesanan, Tugas
+from Siap_Acara_GitHub.models import KruProyek, Paket, PerlengkapanTambahan, Pesanan, Tugas
 
 class PenyimpananCSV:
     KOLOM_PAKET = [field.name for field in fields(Paket)]
@@ -17,23 +18,31 @@ class PenyimpananCSV:
     ]
     KOLOM_TUGAS = ["id_pesanan"] + [field.name for field in fields(Tugas)]
 
+    KOLOM_KRU = ['id_pesanan'] + [f.name for f in fields(KruProyek)]
+
     def __init__(self, folder=None):
         self.folder = Path(folder) if folder is not None else Path(__file__).resolve().parent / "data_vendor"
 
-    def _baca(self, nama_file, kolom, kolom_lama=None):
+    def _baca(self, nama_file, kolom, *versi_lama):
         path = self.folder / nama_file
         if not path.exists():
             return pd.DataFrame(columns=kolom)
 
         df = pd.read_csv(path, encoding="utf-8-sig")
-        if list(df.columns) not in (kolom, kolom_lama):
+        if list(df.columns) not in (kolom, *versi_lama):
             raise ValueError(f"Kolom pada {nama_file} tidak sesuai dengan versi ini.")
         return df
 
     def _tulis(self, nama_file, kolom, baris):
         self.folder.mkdir(parents=True, exist_ok=True)
         df = pd.DataFrame(baris, columns=kolom)
-        df.to_csv(self.folder / nama_file, index=False, encoding="utf-8-sig")
+        with NamedTemporaryFile(dir=self.folder, delete=False) as tmp:
+            path = Path(tmp.name)
+        try:
+            df.to_csv(path, index=False, encoding="utf-8-sig")
+            path.replace(self.folder / nama_file)
+        finally:
+            path.unlink(missing_ok=True)
 
     def muat_paket(self):
         df = self._baca("paket.csv", self.KOLOM_PAKET)
@@ -108,7 +117,13 @@ class PenyimpananCSV:
                 raise ValueError("ID pesanan duplikat dalam pesanan.csv.")
             pesanan[item.id_pesanan] = item
 
-        df_tugas = self._baca("tugas.csv", self.KOLOM_TUGAS, self.KOLOM_TUGAS[:-1])
+        for _, row in self._baca("kru.csv", self.KOLOM_KRU).iterrows():
+            proyek = pesanan[int(row["id_pesanan"])]
+            kru = KruProyek(int(row["id"]), str(row["nama"]), str(row["divisi"]),
+                           int(row["honor"]), baca_bool(row["dibayar"]))
+            proyek.kru[kru.id] = kru
+
+        df_tugas = self._baca("tugas.csv", self.KOLOM_TUGAS, self.KOLOM_TUGAS[:-2], self.KOLOM_TUGAS[:-3])
         for _, row in df_tugas.iterrows():
             id_pesanan = int(row["id_pesanan"])
             if id_pesanan not in pesanan:
@@ -131,6 +146,8 @@ class PenyimpananCSV:
                 keterangan,
                 baca_bool(row["selesai"]),
                 divisi,
+                int(row['id_kru']) if pd.notna(row.get('id_kru')) else 0,
+                str(row['jam']) if pd.notna(row.get('jam')) else '',
             )
             pesanan[id_pesanan].get_todo_list().tambah_tugas(tugas)
 
@@ -154,6 +171,11 @@ class PenyimpananCSV:
             row["pembelian"] = json.dumps([asdict(item) for item in pesanan.pembelian])
             baris.append(row)
         self._tulis("pesanan.csv", self.KOLOM_PROYEK, baris)
+
+    def simpan_kru(self, pesanan):
+        self._tulis("kru.csv", self.KOLOM_KRU, [
+            {"id_pesanan": p.id_pesanan, **asdict(k)} for p in pesanan for k in p.kru.values()
+        ])
 
     def simpan_tugas(self, daftar_pesanan):
         baris = [

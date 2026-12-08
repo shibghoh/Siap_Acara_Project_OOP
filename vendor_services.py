@@ -1,8 +1,8 @@
 from dataclasses import replace
 from datetime import date, datetime
 
-from models import DIKONFIRMASI, MENUNGGU, ItemTambahan, Paket, PerlengkapanTambahan, Pesanan, Tugas
-from penyimpanan_csv import PenyimpananCSV
+from Siap_Acara_GitHub.models import DIKONFIRMASI, MENUNGGU, KruProyek, ItemTambahan, Paket, PerlengkapanTambahan, Pesanan, Tugas
+from Siap_Acara_GitHub.penyimpanan_csv import PenyimpananCSV
 
 
 def teks_wajib(nilai, label):
@@ -228,6 +228,42 @@ class VendorEO:
             daftar.hapus_tugas(tugas_id)
         else:
             daftar.toggle_tugas(tugas_id)
+        self._simpan(self.penyimpanan.simpan_tugas, self.pesanan)
+
+    def tambah_kru(self, pid, nama, divisi, honor):
+        proyek = self.proyek_aktif(pid)
+        nama = teks_wajib(nama, "Nama kru")
+        if divisi not in DIVISI or honor <= 0:
+            raise ValueError("Pilih divisi dan isi honor proyek lebih dari nol.")
+        if any(k.nama.casefold() == nama.casefold() for k in proyek.kru.values()):
+            raise ValueError("Nama kru sudah terdaftar pada proyek ini.")
+        nomor = max(proyek.kru, default=0) + 1
+        proyek.kru[nomor] = KruProyek(nomor, nama, divisi, honor)
+        self._simpan(self.penyimpanan.simpan_kru, self.pesanan)
+        return nomor
+
+    def bayar_honor(self, pid, kid):
+        proyek = self.proyek_aktif(pid)
+        kru = proyek.kru.get(kid)
+        if kru is None:
+            raise ValueError("Pilih anggota proyek.")
+        proyek.kru[kid] = replace(kru, dibayar=True)
+        self._simpan(self.penyimpanan.simpan_kru, self.pesanan)
+
+    def tugaskan_kru(self, pid, tid, kid, jam, instruksi):
+        proyek = self.proyek_aktif(pid)
+        kru = proyek.kru.get(kid)
+        daftar = proyek.get_todo_list()
+        tugas = next((t for t in daftar.get_daftar_tugas() if t.id == tid), None)
+        if kru is None or tugas is None:
+            raise ValueError("Pilih kru dan tugas pada proyek yang sama.")
+        if tugas.divisi and kru.divisi not in tugas.divisi:
+            raise ValueError("Divisi anggota harus sesuai dengan divisi tugas.")
+        try:
+            jam = datetime.strptime(jam.strip(), "%H:%M").strftime("%H:%M")
+        except ValueError:
+            raise ValueError("Gunakan jam kerja dengan format HH:MM.") from None
+        daftar.tugaskan(tid, kid, jam, teks_wajib(instruksi, "Instruksi lapangan"))
         self._simpan(self.penyimpanan.simpan_tugas, self.pesanan)
 
     def _simpan(self, metode_simpan, data):

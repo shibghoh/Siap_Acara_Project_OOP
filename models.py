@@ -16,6 +16,17 @@ class Tugas:
     keterangan: str
     selesai: bool = False
     divisi: tuple[str, ...] = ()
+    id_kru: int = 0
+    jam: str = ''
+
+
+@dataclass(frozen=True)
+class KruProyek:
+    id: int
+    nama: str
+    divisi: str
+    honor: int
+    dibayar: bool = False
 
 
 class ToDoList:
@@ -28,6 +39,12 @@ class ToDoList:
         if tugas.id in self.__daftar_tugas:
             raise ValueError("ID tugas sudah ada di checklist.")
         self.__daftar_tugas[tugas.id] = tugas
+
+    def tugaskan(self, tugas_id, id_kru, jam, instruksi):
+        tugas = self.__daftar_tugas.get(tugas_id)
+        if tugas is None or tugas.selesai:
+            raise ValueError("Pilih tugas yang masih terbuka.")
+        self.__daftar_tugas[tugas_id] = replace(tugas, id_kru=id_kru, jam=jam, keterangan=instruksi)
 
     def tandai_selesai(self, tugas_id):
         tugas = self.__daftar_tugas.get(tugas_id)
@@ -88,6 +105,7 @@ class Pesanan:
         self.pembelian = list(pembelian)
         self.__status = status
         self.__todo_list = ToDoList()
+        self.kru = {}
 
     @property
     def total_tagihan(self):
