@@ -3,8 +3,8 @@ from tkinter import messagebox
 
 import customtkinter as ctk
 
-from Siap_Acara_GitHub.models import DIKONFIRMASI
-from Siap_Acara_GitHub.vendor_services import DIVISI, GUDANG
+from models import DIKONFIRMASI
+from vendor_services import DIVISI, GUDANG
 
 
 # =====================================================================

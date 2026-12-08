@@ -1,7 +1,7 @@
 import customtkinter as ctk
 from tkinter import messagebox
 
-from Siap_Acara_GitHub.vendor_services import DIVISI
+from vendor_services import DIVISI
 
 
 def rupiah(nilai):

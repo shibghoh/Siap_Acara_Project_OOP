@@ -5,7 +5,7 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 import pandas as pd
 
-from Siap_Acara_GitHub.models import KruProyek, Paket, PerlengkapanTambahan, Pesanan, Tugas
+from models import KruProyek, Paket, PerlengkapanTambahan, Pesanan, Tugas
 
 class PenyimpananCSV:
     KOLOM_PAKET = [field.name for field in fields(Paket)]
