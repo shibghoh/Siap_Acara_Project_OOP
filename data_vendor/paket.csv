@@ -1,0 +1,201 @@
+﻿id,nama,harga,kapasitas,fasilitas,aktif
+1,Paket Ulang Tahun Ceria,5000000,50,Dekorasi tematik; Kue ulang tahun; MC; Sound system; Dokumentasi foto,False
+2,Paket Gathering Kantor,12000000,100,Venue indoor; Katering prasmanan; Sound system; Games & hadiah; Dokumentasi foto-video,False
+3,Paket Seminar & Workshop,15000000,150,Ruang seminar; Proyektor & layar; Coffee break; Sertifikat; Registrasi peserta,True
+4,Paket Pernikahan Intimate,35000000,150,Dekorasi pelaminan; Katering; MUA pengantin; Wedding organizer; Dokumentasi foto-video,True
+5,Paket Pernikahan Grand,85000000,500,Gedung ballroom; Dekorasi mewah; Katering prasmanan; Hiburan live music; MUA; Dokumentasi foto-video-drone,True
+6,Paket Wisuda & Perpisahan,20000000,200,Panggung; Dekorasi; Katering; MC; Sound & lighting; Dokumentasi,True
+7,Paket Gala Dinner,60000000,300,Venue premium; Katering fine dining; Live band; Dekorasi elegan; Souvenir,False
+8,Paket Pameran & Bazar,25000000,250,Booth stand; Listrik & penerangan; Panitia lapangan; Promosi media sosial; Keamanan,False
+9,Paket Ulang Tahun Ceria - Standar 25 peserta,3650000,25,Dekorasi tematik; Kue ulang tahun; MC; Sound system; Dokumentasi foto; Koordinator acara,True
+10,Paket Ulang Tahun Ceria - Standar 38 peserta,4300000,38,Dekorasi tematik; Kue ulang tahun; MC; Sound system; Dokumentasi foto; Koordinator acara,True
+11,Paket Ulang Tahun Ceria - Standar 50 peserta,5000000,50,Dekorasi tematik; Kue ulang tahun; MC; Sound system; Dokumentasi foto; Koordinator acara,True
+12,Paket Ulang Tahun Ceria - Standar 62 peserta,5700000,62,Dekorasi tematik; Kue ulang tahun; MC; Sound system; Dokumentasi foto; Koordinator acara,True
+13,Paket Ulang Tahun Ceria - Standar 75 peserta,6400000,75,Dekorasi tematik; Kue ulang tahun; MC; Sound system; Dokumentasi foto; Koordinator acara,True
+14,Paket Ulang Tahun Ceria - Standar 100 peserta,7750000,100,Dekorasi tematik; Kue ulang tahun; MC; Sound system; Dokumentasi foto; Koordinator acara,True
+15,Paket Ulang Tahun Ceria - Plus 25 peserta,4150000,25,Dekorasi tematik; Kue ulang tahun; MC; Sound system; Dokumentasi foto; Koordinator acara dan meja informasi,True
+16,Paket Ulang Tahun Ceria - Plus 38 peserta,4950000,38,Dekorasi tematik; Kue ulang tahun; MC; Sound system; Dokumentasi foto; Koordinator acara dan meja informasi,True
+17,Paket Ulang Tahun Ceria - Plus 50 peserta,5750000,50,Dekorasi tematik; Kue ulang tahun; MC; Sound system; Dokumentasi foto; Koordinator acara dan meja informasi,True
+18,Paket Ulang Tahun Ceria - Plus 62 peserta,6550000,62,Dekorasi tematik; Kue ulang tahun; MC; Sound system; Dokumentasi foto; Koordinator acara dan meja informasi,True
+19,Paket Ulang Tahun Ceria - Plus 75 peserta,7350000,75,Dekorasi tematik; Kue ulang tahun; MC; Sound system; Dokumentasi foto; Koordinator acara dan meja informasi,True
+20,Paket Ulang Tahun Ceria - Plus 100 peserta,8900000,100,Dekorasi tematik; Kue ulang tahun; MC; Sound system; Dokumentasi foto; Koordinator acara dan meja informasi,True
+21,Paket Ulang Tahun Ceria - Premium 25 peserta,4700000,25,"Dekorasi tematik; Kue ulang tahun; MC; Sound system; Dokumentasi foto; Koordinator acara, meja informasi dan dokumentasi tambahan",True
+22,Paket Ulang Tahun Ceria - Premium 38 peserta,5600000,38,"Dekorasi tematik; Kue ulang tahun; MC; Sound system; Dokumentasi foto; Koordinator acara, meja informasi dan dokumentasi tambahan",True
+23,Paket Ulang Tahun Ceria - Premium 50 peserta,6500000,50,"Dekorasi tematik; Kue ulang tahun; MC; Sound system; Dokumentasi foto; Koordinator acara, meja informasi dan dokumentasi tambahan",True
+24,Paket Ulang Tahun Ceria - Premium 62 peserta,7400000,62,"Dekorasi tematik; Kue ulang tahun; MC; Sound system; Dokumentasi foto; Koordinator acara, meja informasi dan dokumentasi tambahan",True
+25,Paket Ulang Tahun Ceria - Premium 75 peserta,8300000,75,"Dekorasi tematik; Kue ulang tahun; MC; Sound system; Dokumentasi foto; Koordinator acara, meja informasi dan dokumentasi tambahan",True
+26,Paket Ulang Tahun Ceria - Premium 100 peserta,10100000,100,"Dekorasi tematik; Kue ulang tahun; MC; Sound system; Dokumentasi foto; Koordinator acara, meja informasi dan dokumentasi tambahan",True
+27,Paket Ulang Tahun Ceria - Prioritas 25 peserta,5250000,25,"Dekorasi tematik; Kue ulang tahun; MC; Sound system; Dokumentasi foto; Koordinator khusus, meja informasi dan kru cadangan",True
+28,Paket Ulang Tahun Ceria - Prioritas 38 peserta,6250000,38,"Dekorasi tematik; Kue ulang tahun; MC; Sound system; Dokumentasi foto; Koordinator khusus, meja informasi dan kru cadangan",True
+29,Paket Ulang Tahun Ceria - Prioritas 50 peserta,7250000,50,"Dekorasi tematik; Kue ulang tahun; MC; Sound system; Dokumentasi foto; Koordinator khusus, meja informasi dan kru cadangan",True
+30,Paket Ulang Tahun Ceria - Prioritas 62 peserta,8250000,62,"Dekorasi tematik; Kue ulang tahun; MC; Sound system; Dokumentasi foto; Koordinator khusus, meja informasi dan kru cadangan",True
+31,Paket Ulang Tahun Ceria - Prioritas 75 peserta,9250000,75,"Dekorasi tematik; Kue ulang tahun; MC; Sound system; Dokumentasi foto; Koordinator khusus, meja informasi dan kru cadangan",True
+32,Paket Ulang Tahun Ceria - Prioritas 100 peserta,11250000,100,"Dekorasi tematik; Kue ulang tahun; MC; Sound system; Dokumentasi foto; Koordinator khusus, meja informasi dan kru cadangan",True
+33,Paket Gathering Kantor - Standar 50 peserta,8700000,50,Venue indoor; Katering prasmanan; Sound system; Games & hadiah; Dokumentasi foto-video; Koordinator acara,True
+34,Paket Gathering Kantor - Standar 75 peserta,10350000,75,Venue indoor; Katering prasmanan; Sound system; Games & hadiah; Dokumentasi foto-video; Koordinator acara,True
+35,Paket Gathering Kantor - Standar 100 peserta,12000000,100,Venue indoor; Katering prasmanan; Sound system; Games & hadiah; Dokumentasi foto-video; Koordinator acara,True
+36,Paket Gathering Kantor - Standar 125 peserta,13650000,125,Venue indoor; Katering prasmanan; Sound system; Games & hadiah; Dokumentasi foto-video; Koordinator acara,True
+37,Paket Gathering Kantor - Standar 150 peserta,15300000,150,Venue indoor; Katering prasmanan; Sound system; Games & hadiah; Dokumentasi foto-video; Koordinator acara,True
+38,Paket Gathering Kantor - Standar 200 peserta,18600000,200,Venue indoor; Katering prasmanan; Sound system; Games & hadiah; Dokumentasi foto-video; Koordinator acara,True
+39,Paket Gathering Kantor - Plus 50 peserta,10000000,50,Venue indoor; Katering prasmanan; Sound system; Games & hadiah; Dokumentasi foto-video; Koordinator acara dan meja informasi,True
+40,Paket Gathering Kantor - Plus 75 peserta,11900000,75,Venue indoor; Katering prasmanan; Sound system; Games & hadiah; Dokumentasi foto-video; Koordinator acara dan meja informasi,True
+41,Paket Gathering Kantor - Plus 100 peserta,13800000,100,Venue indoor; Katering prasmanan; Sound system; Games & hadiah; Dokumentasi foto-video; Koordinator acara dan meja informasi,True
+42,Paket Gathering Kantor - Plus 125 peserta,15700000,125,Venue indoor; Katering prasmanan; Sound system; Games & hadiah; Dokumentasi foto-video; Koordinator acara dan meja informasi,True
+43,Paket Gathering Kantor - Plus 150 peserta,17600000,150,Venue indoor; Katering prasmanan; Sound system; Games & hadiah; Dokumentasi foto-video; Koordinator acara dan meja informasi,True
+44,Paket Gathering Kantor - Plus 200 peserta,21400000,200,Venue indoor; Katering prasmanan; Sound system; Games & hadiah; Dokumentasi foto-video; Koordinator acara dan meja informasi,True
+45,Paket Gathering Kantor - Premium 50 peserta,11300000,50,"Venue indoor; Katering prasmanan; Sound system; Games & hadiah; Dokumentasi foto-video; Koordinator acara, meja informasi dan dokumentasi tambahan",True
+46,Paket Gathering Kantor - Premium 75 peserta,13450000,75,"Venue indoor; Katering prasmanan; Sound system; Games & hadiah; Dokumentasi foto-video; Koordinator acara, meja informasi dan dokumentasi tambahan",True
+47,Paket Gathering Kantor - Premium 100 peserta,15600000,100,"Venue indoor; Katering prasmanan; Sound system; Games & hadiah; Dokumentasi foto-video; Koordinator acara, meja informasi dan dokumentasi tambahan",True
+48,Paket Gathering Kantor - Premium 125 peserta,17750000,125,"Venue indoor; Katering prasmanan; Sound system; Games & hadiah; Dokumentasi foto-video; Koordinator acara, meja informasi dan dokumentasi tambahan",True
+49,Paket Gathering Kantor - Premium 150 peserta,19900000,150,"Venue indoor; Katering prasmanan; Sound system; Games & hadiah; Dokumentasi foto-video; Koordinator acara, meja informasi dan dokumentasi tambahan",True
+50,Paket Gathering Kantor - Premium 200 peserta,24200000,200,"Venue indoor; Katering prasmanan; Sound system; Games & hadiah; Dokumentasi foto-video; Koordinator acara, meja informasi dan dokumentasi tambahan",True
+51,Paket Gathering Kantor - Prioritas 50 peserta,12600000,50,"Venue indoor; Katering prasmanan; Sound system; Games & hadiah; Dokumentasi foto-video; Koordinator khusus, meja informasi dan kru cadangan",True
+52,Paket Gathering Kantor - Prioritas 75 peserta,15000000,75,"Venue indoor; Katering prasmanan; Sound system; Games & hadiah; Dokumentasi foto-video; Koordinator khusus, meja informasi dan kru cadangan",True
+53,Paket Gathering Kantor - Prioritas 100 peserta,17400000,100,"Venue indoor; Katering prasmanan; Sound system; Games & hadiah; Dokumentasi foto-video; Koordinator khusus, meja informasi dan kru cadangan",True
+54,Paket Gathering Kantor - Prioritas 125 peserta,19800000,125,"Venue indoor; Katering prasmanan; Sound system; Games & hadiah; Dokumentasi foto-video; Koordinator khusus, meja informasi dan kru cadangan",True
+55,Paket Gathering Kantor - Prioritas 150 peserta,22200000,150,"Venue indoor; Katering prasmanan; Sound system; Games & hadiah; Dokumentasi foto-video; Koordinator khusus, meja informasi dan kru cadangan",True
+56,Paket Gathering Kantor - Prioritas 200 peserta,26950000,200,"Venue indoor; Katering prasmanan; Sound system; Games & hadiah; Dokumentasi foto-video; Koordinator khusus, meja informasi dan kru cadangan",True
+57,Paket Seminar & Workshop - Standar 75 peserta,10900000,75,Ruang seminar; Proyektor & layar; Coffee break; Sertifikat; Registrasi peserta; Koordinator acara,True
+58,Paket Seminar & Workshop - Standar 112 peserta,12950000,112,Ruang seminar; Proyektor & layar; Coffee break; Sertifikat; Registrasi peserta; Koordinator acara,True
+59,Paket Seminar & Workshop - Standar 150 peserta,15000000,150,Ruang seminar; Proyektor & layar; Coffee break; Sertifikat; Registrasi peserta; Koordinator acara,True
+60,Paket Seminar & Workshop - Standar 188 peserta,17050000,188,Ruang seminar; Proyektor & layar; Coffee break; Sertifikat; Registrasi peserta; Koordinator acara,True
+61,Paket Seminar & Workshop - Standar 225 peserta,19100000,225,Ruang seminar; Proyektor & layar; Coffee break; Sertifikat; Registrasi peserta; Koordinator acara,True
+62,Paket Seminar & Workshop - Standar 300 peserta,23250000,300,Ruang seminar; Proyektor & layar; Coffee break; Sertifikat; Registrasi peserta; Koordinator acara,True
+63,Paket Seminar & Workshop - Plus 75 peserta,12500000,75,Ruang seminar; Proyektor & layar; Coffee break; Sertifikat; Registrasi peserta; Koordinator acara dan meja informasi,True
+64,Paket Seminar & Workshop - Plus 112 peserta,14900000,112,Ruang seminar; Proyektor & layar; Coffee break; Sertifikat; Registrasi peserta; Koordinator acara dan meja informasi,True
+65,Paket Seminar & Workshop - Plus 150 peserta,17250000,150,Ruang seminar; Proyektor & layar; Coffee break; Sertifikat; Registrasi peserta; Koordinator acara dan meja informasi,True
+66,Paket Seminar & Workshop - Plus 188 peserta,19600000,188,Ruang seminar; Proyektor & layar; Coffee break; Sertifikat; Registrasi peserta; Koordinator acara dan meja informasi,True
+67,Paket Seminar & Workshop - Plus 225 peserta,22000000,225,Ruang seminar; Proyektor & layar; Coffee break; Sertifikat; Registrasi peserta; Koordinator acara dan meja informasi,True
+68,Paket Seminar & Workshop - Plus 300 peserta,26750000,300,Ruang seminar; Proyektor & layar; Coffee break; Sertifikat; Registrasi peserta; Koordinator acara dan meja informasi,True
+69,Paket Seminar & Workshop - Premium 75 peserta,14150000,75,"Ruang seminar; Proyektor & layar; Coffee break; Sertifikat; Registrasi peserta; Koordinator acara, meja informasi dan dokumentasi tambahan",True
+70,Paket Seminar & Workshop - Premium 112 peserta,16800000,112,"Ruang seminar; Proyektor & layar; Coffee break; Sertifikat; Registrasi peserta; Koordinator acara, meja informasi dan dokumentasi tambahan",True
+71,Paket Seminar & Workshop - Premium 150 peserta,19500000,150,"Ruang seminar; Proyektor & layar; Coffee break; Sertifikat; Registrasi peserta; Koordinator acara, meja informasi dan dokumentasi tambahan",True
+72,Paket Seminar & Workshop - Premium 188 peserta,22200000,188,"Ruang seminar; Proyektor & layar; Coffee break; Sertifikat; Registrasi peserta; Koordinator acara, meja informasi dan dokumentasi tambahan",True
+73,Paket Seminar & Workshop - Premium 225 peserta,24850000,225,"Ruang seminar; Proyektor & layar; Coffee break; Sertifikat; Registrasi peserta; Koordinator acara, meja informasi dan dokumentasi tambahan",True
+74,Paket Seminar & Workshop - Premium 300 peserta,30200000,300,"Ruang seminar; Proyektor & layar; Coffee break; Sertifikat; Registrasi peserta; Koordinator acara, meja informasi dan dokumentasi tambahan",True
+75,Paket Seminar & Workshop - Prioritas 75 peserta,15750000,75,"Ruang seminar; Proyektor & layar; Coffee break; Sertifikat; Registrasi peserta; Koordinator khusus, meja informasi dan kru cadangan",True
+76,Paket Seminar & Workshop - Prioritas 112 peserta,18750000,112,"Ruang seminar; Proyektor & layar; Coffee break; Sertifikat; Registrasi peserta; Koordinator khusus, meja informasi dan kru cadangan",True
+77,Paket Seminar & Workshop - Prioritas 150 peserta,21750000,150,"Ruang seminar; Proyektor & layar; Coffee break; Sertifikat; Registrasi peserta; Koordinator khusus, meja informasi dan kru cadangan",True
+78,Paket Seminar & Workshop - Prioritas 188 peserta,24750000,188,"Ruang seminar; Proyektor & layar; Coffee break; Sertifikat; Registrasi peserta; Koordinator khusus, meja informasi dan kru cadangan",True
+79,Paket Seminar & Workshop - Prioritas 225 peserta,27750000,225,"Ruang seminar; Proyektor & layar; Coffee break; Sertifikat; Registrasi peserta; Koordinator khusus, meja informasi dan kru cadangan",True
+80,Paket Seminar & Workshop - Prioritas 300 peserta,33700000,300,"Ruang seminar; Proyektor & layar; Coffee break; Sertifikat; Registrasi peserta; Koordinator khusus, meja informasi dan kru cadangan",True
+81,Paket Pernikahan Intimate - Standar 75 peserta,25400000,75,Dekorasi pelaminan; Katering; MUA pengantin; Wedding organizer; Dokumentasi foto-video; Koordinator acara,True
+82,Paket Pernikahan Intimate - Standar 112 peserta,30200000,112,Dekorasi pelaminan; Katering; MUA pengantin; Wedding organizer; Dokumentasi foto-video; Koordinator acara,True
+83,Paket Pernikahan Intimate - Standar 150 peserta,35000000,150,Dekorasi pelaminan; Katering; MUA pengantin; Wedding organizer; Dokumentasi foto-video; Koordinator acara,True
+84,Paket Pernikahan Intimate - Standar 188 peserta,39800000,188,Dekorasi pelaminan; Katering; MUA pengantin; Wedding organizer; Dokumentasi foto-video; Koordinator acara,True
+85,Paket Pernikahan Intimate - Standar 225 peserta,44600000,225,Dekorasi pelaminan; Katering; MUA pengantin; Wedding organizer; Dokumentasi foto-video; Koordinator acara,True
+86,Paket Pernikahan Intimate - Standar 300 peserta,54250000,300,Dekorasi pelaminan; Katering; MUA pengantin; Wedding organizer; Dokumentasi foto-video; Koordinator acara,True
+87,Paket Pernikahan Intimate - Plus 75 peserta,29200000,75,Dekorasi pelaminan; Katering; MUA pengantin; Wedding organizer; Dokumentasi foto-video; Koordinator acara dan meja informasi,True
+88,Paket Pernikahan Intimate - Plus 112 peserta,34700000,112,Dekorasi pelaminan; Katering; MUA pengantin; Wedding organizer; Dokumentasi foto-video; Koordinator acara dan meja informasi,True
+89,Paket Pernikahan Intimate - Plus 150 peserta,40250000,150,Dekorasi pelaminan; Katering; MUA pengantin; Wedding organizer; Dokumentasi foto-video; Koordinator acara dan meja informasi,True
+90,Paket Pernikahan Intimate - Plus 188 peserta,45800000,188,Dekorasi pelaminan; Katering; MUA pengantin; Wedding organizer; Dokumentasi foto-video; Koordinator acara dan meja informasi,True
+91,Paket Pernikahan Intimate - Plus 225 peserta,51300000,225,Dekorasi pelaminan; Katering; MUA pengantin; Wedding organizer; Dokumentasi foto-video; Koordinator acara dan meja informasi,True
+92,Paket Pernikahan Intimate - Plus 300 peserta,62400000,300,Dekorasi pelaminan; Katering; MUA pengantin; Wedding organizer; Dokumentasi foto-video; Koordinator acara dan meja informasi,True
+93,Paket Pernikahan Intimate - Premium 75 peserta,33000000,75,"Dekorasi pelaminan; Katering; MUA pengantin; Wedding organizer; Dokumentasi foto-video; Koordinator acara, meja informasi dan dokumentasi tambahan",True
+94,Paket Pernikahan Intimate - Premium 112 peserta,39250000,112,"Dekorasi pelaminan; Katering; MUA pengantin; Wedding organizer; Dokumentasi foto-video; Koordinator acara, meja informasi dan dokumentasi tambahan",True
+95,Paket Pernikahan Intimate - Premium 150 peserta,45500000,150,"Dekorasi pelaminan; Katering; MUA pengantin; Wedding organizer; Dokumentasi foto-video; Koordinator acara, meja informasi dan dokumentasi tambahan",True
+96,Paket Pernikahan Intimate - Premium 188 peserta,51750000,188,"Dekorasi pelaminan; Katering; MUA pengantin; Wedding organizer; Dokumentasi foto-video; Koordinator acara, meja informasi dan dokumentasi tambahan",True
+97,Paket Pernikahan Intimate - Premium 225 peserta,58000000,225,"Dekorasi pelaminan; Katering; MUA pengantin; Wedding organizer; Dokumentasi foto-video; Koordinator acara, meja informasi dan dokumentasi tambahan",True
+98,Paket Pernikahan Intimate - Premium 300 peserta,70500000,300,"Dekorasi pelaminan; Katering; MUA pengantin; Wedding organizer; Dokumentasi foto-video; Koordinator acara, meja informasi dan dokumentasi tambahan",True
+99,Paket Pernikahan Intimate - Prioritas 75 peserta,36800000,75,"Dekorasi pelaminan; Katering; MUA pengantin; Wedding organizer; Dokumentasi foto-video; Koordinator khusus, meja informasi dan kru cadangan",True
+100,Paket Pernikahan Intimate - Prioritas 112 peserta,43750000,112,"Dekorasi pelaminan; Katering; MUA pengantin; Wedding organizer; Dokumentasi foto-video; Koordinator khusus, meja informasi dan kru cadangan",True
+101,Paket Pernikahan Intimate - Prioritas 150 peserta,50750000,150,"Dekorasi pelaminan; Katering; MUA pengantin; Wedding organizer; Dokumentasi foto-video; Koordinator khusus, meja informasi dan kru cadangan",True
+102,Paket Pernikahan Intimate - Prioritas 188 peserta,57750000,188,"Dekorasi pelaminan; Katering; MUA pengantin; Wedding organizer; Dokumentasi foto-video; Koordinator khusus, meja informasi dan kru cadangan",True
+103,Paket Pernikahan Intimate - Prioritas 225 peserta,64700000,225,"Dekorasi pelaminan; Katering; MUA pengantin; Wedding organizer; Dokumentasi foto-video; Koordinator khusus, meja informasi dan kru cadangan",True
+104,Paket Pernikahan Intimate - Prioritas 300 peserta,78650000,300,"Dekorasi pelaminan; Katering; MUA pengantin; Wedding organizer; Dokumentasi foto-video; Koordinator khusus, meja informasi dan kru cadangan",True
+105,Paket Pernikahan Grand - Standar 250 peserta,61650000,250,Gedung ballroom; Dekorasi mewah; Katering prasmanan; Hiburan live music; MUA; Dokumentasi foto-video-drone; Koordinator acara,True
+106,Paket Pernikahan Grand - Standar 375 peserta,73300000,375,Gedung ballroom; Dekorasi mewah; Katering prasmanan; Hiburan live music; MUA; Dokumentasi foto-video-drone; Koordinator acara,True
+107,Paket Pernikahan Grand - Standar 500 peserta,85000000,500,Gedung ballroom; Dekorasi mewah; Katering prasmanan; Hiburan live music; MUA; Dokumentasi foto-video-drone; Koordinator acara,True
+108,Paket Pernikahan Grand - Standar 625 peserta,96700000,625,Gedung ballroom; Dekorasi mewah; Katering prasmanan; Hiburan live music; MUA; Dokumentasi foto-video-drone; Koordinator acara,True
+109,Paket Pernikahan Grand - Standar 750 peserta,108350000,750,Gedung ballroom; Dekorasi mewah; Katering prasmanan; Hiburan live music; MUA; Dokumentasi foto-video-drone; Koordinator acara,True
+110,Paket Pernikahan Grand - Standar 1000 peserta,131750000,1000,Gedung ballroom; Dekorasi mewah; Katering prasmanan; Hiburan live music; MUA; Dokumentasi foto-video-drone; Koordinator acara,True
+111,Paket Pernikahan Grand - Plus 250 peserta,70850000,250,Gedung ballroom; Dekorasi mewah; Katering prasmanan; Hiburan live music; MUA; Dokumentasi foto-video-drone; Koordinator acara dan meja informasi,True
+112,Paket Pernikahan Grand - Plus 375 peserta,84300000,375,Gedung ballroom; Dekorasi mewah; Katering prasmanan; Hiburan live music; MUA; Dokumentasi foto-video-drone; Koordinator acara dan meja informasi,True
+113,Paket Pernikahan Grand - Plus 500 peserta,97750000,500,Gedung ballroom; Dekorasi mewah; Katering prasmanan; Hiburan live music; MUA; Dokumentasi foto-video-drone; Koordinator acara dan meja informasi,True
+114,Paket Pernikahan Grand - Plus 625 peserta,111200000,625,Gedung ballroom; Dekorasi mewah; Katering prasmanan; Hiburan live music; MUA; Dokumentasi foto-video-drone; Koordinator acara dan meja informasi,True
+115,Paket Pernikahan Grand - Plus 750 peserta,124650000,750,Gedung ballroom; Dekorasi mewah; Katering prasmanan; Hiburan live music; MUA; Dokumentasi foto-video-drone; Koordinator acara dan meja informasi,True
+116,Paket Pernikahan Grand - Plus 1000 peserta,151500000,1000,Gedung ballroom; Dekorasi mewah; Katering prasmanan; Hiburan live music; MUA; Dokumentasi foto-video-drone; Koordinator acara dan meja informasi,True
+117,Paket Pernikahan Grand - Premium 250 peserta,80100000,250,"Gedung ballroom; Dekorasi mewah; Katering prasmanan; Hiburan live music; MUA; Dokumentasi foto-video-drone; Koordinator acara, meja informasi dan dokumentasi tambahan",True
+118,Paket Pernikahan Grand - Premium 375 peserta,95300000,375,"Gedung ballroom; Dekorasi mewah; Katering prasmanan; Hiburan live music; MUA; Dokumentasi foto-video-drone; Koordinator acara, meja informasi dan dokumentasi tambahan",True
+119,Paket Pernikahan Grand - Premium 500 peserta,110500000,500,"Gedung ballroom; Dekorasi mewah; Katering prasmanan; Hiburan live music; MUA; Dokumentasi foto-video-drone; Koordinator acara, meja informasi dan dokumentasi tambahan",True
+120,Paket Pernikahan Grand - Premium 625 peserta,125700000,625,"Gedung ballroom; Dekorasi mewah; Katering prasmanan; Hiburan live music; MUA; Dokumentasi foto-video-drone; Koordinator acara, meja informasi dan dokumentasi tambahan",True
+121,Paket Pernikahan Grand - Premium 750 peserta,140900000,750,"Gedung ballroom; Dekorasi mewah; Katering prasmanan; Hiburan live music; MUA; Dokumentasi foto-video-drone; Koordinator acara, meja informasi dan dokumentasi tambahan",True
+122,Paket Pernikahan Grand - Premium 1000 peserta,171300000,1000,"Gedung ballroom; Dekorasi mewah; Katering prasmanan; Hiburan live music; MUA; Dokumentasi foto-video-drone; Koordinator acara, meja informasi dan dokumentasi tambahan",True
+123,Paket Pernikahan Grand - Prioritas 250 peserta,89350000,250,"Gedung ballroom; Dekorasi mewah; Katering prasmanan; Hiburan live music; MUA; Dokumentasi foto-video-drone; Koordinator khusus, meja informasi dan kru cadangan",True
+124,Paket Pernikahan Grand - Prioritas 375 peserta,106300000,375,"Gedung ballroom; Dekorasi mewah; Katering prasmanan; Hiburan live music; MUA; Dokumentasi foto-video-drone; Koordinator khusus, meja informasi dan kru cadangan",True
+125,Paket Pernikahan Grand - Prioritas 500 peserta,123250000,500,"Gedung ballroom; Dekorasi mewah; Katering prasmanan; Hiburan live music; MUA; Dokumentasi foto-video-drone; Koordinator khusus, meja informasi dan kru cadangan",True
+126,Paket Pernikahan Grand - Prioritas 625 peserta,140200000,625,"Gedung ballroom; Dekorasi mewah; Katering prasmanan; Hiburan live music; MUA; Dokumentasi foto-video-drone; Koordinator khusus, meja informasi dan kru cadangan",True
+127,Paket Pernikahan Grand - Prioritas 750 peserta,157150000,750,"Gedung ballroom; Dekorasi mewah; Katering prasmanan; Hiburan live music; MUA; Dokumentasi foto-video-drone; Koordinator khusus, meja informasi dan kru cadangan",True
+128,Paket Pernikahan Grand - Prioritas 1000 peserta,191050000,1000,"Gedung ballroom; Dekorasi mewah; Katering prasmanan; Hiburan live music; MUA; Dokumentasi foto-video-drone; Koordinator khusus, meja informasi dan kru cadangan",True
+129,Paket Wisuda & Perpisahan - Standar 100 peserta,14500000,100,Panggung; Dekorasi; Katering; MC; Sound & lighting; Dokumentasi; Koordinator acara,True
+130,Paket Wisuda & Perpisahan - Standar 150 peserta,17250000,150,Panggung; Dekorasi; Katering; MC; Sound & lighting; Dokumentasi; Koordinator acara,True
+131,Paket Wisuda & Perpisahan - Standar 200 peserta,20000000,200,Panggung; Dekorasi; Katering; MC; Sound & lighting; Dokumentasi; Koordinator acara,True
+132,Paket Wisuda & Perpisahan - Standar 250 peserta,22750000,250,Panggung; Dekorasi; Katering; MC; Sound & lighting; Dokumentasi; Koordinator acara,True
+133,Paket Wisuda & Perpisahan - Standar 300 peserta,25500000,300,Panggung; Dekorasi; Katering; MC; Sound & lighting; Dokumentasi; Koordinator acara,True
+134,Paket Wisuda & Perpisahan - Standar 400 peserta,31000000,400,Panggung; Dekorasi; Katering; MC; Sound & lighting; Dokumentasi; Koordinator acara,True
+135,Paket Wisuda & Perpisahan - Plus 100 peserta,16700000,100,Panggung; Dekorasi; Katering; MC; Sound & lighting; Dokumentasi; Koordinator acara dan meja informasi,True
+136,Paket Wisuda & Perpisahan - Plus 150 peserta,19850000,150,Panggung; Dekorasi; Katering; MC; Sound & lighting; Dokumentasi; Koordinator acara dan meja informasi,True
+137,Paket Wisuda & Perpisahan - Plus 200 peserta,23000000,200,Panggung; Dekorasi; Katering; MC; Sound & lighting; Dokumentasi; Koordinator acara dan meja informasi,True
+138,Paket Wisuda & Perpisahan - Plus 250 peserta,26150000,250,Panggung; Dekorasi; Katering; MC; Sound & lighting; Dokumentasi; Koordinator acara dan meja informasi,True
+139,Paket Wisuda & Perpisahan - Plus 300 peserta,29300000,300,Panggung; Dekorasi; Katering; MC; Sound & lighting; Dokumentasi; Koordinator acara dan meja informasi,True
+140,Paket Wisuda & Perpisahan - Plus 400 peserta,35650000,400,Panggung; Dekorasi; Katering; MC; Sound & lighting; Dokumentasi; Koordinator acara dan meja informasi,True
+141,Paket Wisuda & Perpisahan - Premium 100 peserta,18850000,100,"Panggung; Dekorasi; Katering; MC; Sound & lighting; Dokumentasi; Koordinator acara, meja informasi dan dokumentasi tambahan",True
+142,Paket Wisuda & Perpisahan - Premium 150 peserta,22400000,150,"Panggung; Dekorasi; Katering; MC; Sound & lighting; Dokumentasi; Koordinator acara, meja informasi dan dokumentasi tambahan",True
+143,Paket Wisuda & Perpisahan - Premium 200 peserta,26000000,200,"Panggung; Dekorasi; Katering; MC; Sound & lighting; Dokumentasi; Koordinator acara, meja informasi dan dokumentasi tambahan",True
+144,Paket Wisuda & Perpisahan - Premium 250 peserta,29600000,250,"Panggung; Dekorasi; Katering; MC; Sound & lighting; Dokumentasi; Koordinator acara, meja informasi dan dokumentasi tambahan",True
+145,Paket Wisuda & Perpisahan - Premium 300 peserta,33150000,300,"Panggung; Dekorasi; Katering; MC; Sound & lighting; Dokumentasi; Koordinator acara, meja informasi dan dokumentasi tambahan",True
+146,Paket Wisuda & Perpisahan - Premium 400 peserta,40300000,400,"Panggung; Dekorasi; Katering; MC; Sound & lighting; Dokumentasi; Koordinator acara, meja informasi dan dokumentasi tambahan",True
+147,Paket Wisuda & Perpisahan - Prioritas 100 peserta,21050000,100,"Panggung; Dekorasi; Katering; MC; Sound & lighting; Dokumentasi; Koordinator khusus, meja informasi dan kru cadangan",True
+148,Paket Wisuda & Perpisahan - Prioritas 150 peserta,25000000,150,"Panggung; Dekorasi; Katering; MC; Sound & lighting; Dokumentasi; Koordinator khusus, meja informasi dan kru cadangan",True
+149,Paket Wisuda & Perpisahan - Prioritas 200 peserta,29000000,200,"Panggung; Dekorasi; Katering; MC; Sound & lighting; Dokumentasi; Koordinator khusus, meja informasi dan kru cadangan",True
+150,Paket Wisuda & Perpisahan - Prioritas 250 peserta,33000000,250,"Panggung; Dekorasi; Katering; MC; Sound & lighting; Dokumentasi; Koordinator khusus, meja informasi dan kru cadangan",True
+151,Paket Wisuda & Perpisahan - Prioritas 300 peserta,37000000,300,"Panggung; Dekorasi; Katering; MC; Sound & lighting; Dokumentasi; Koordinator khusus, meja informasi dan kru cadangan",True
+152,Paket Wisuda & Perpisahan - Prioritas 400 peserta,44950000,400,"Panggung; Dekorasi; Katering; MC; Sound & lighting; Dokumentasi; Koordinator khusus, meja informasi dan kru cadangan",True
+153,Paket Gala Dinner - Standar 150 peserta,43500000,150,Venue premium; Katering fine dining; Live band; Dekorasi elegan; Souvenir; Koordinator acara,False
+154,Paket Gala Dinner - Standar 225 peserta,51750000,225,Venue premium; Katering fine dining; Live band; Dekorasi elegan; Souvenir; Koordinator acara,False
+155,Paket Gala Dinner - Standar 300 peserta,60000000,300,Venue premium; Katering fine dining; Live band; Dekorasi elegan; Souvenir; Koordinator acara,False
+156,Paket Gala Dinner - Standar 375 peserta,68250000,375,Venue premium; Katering fine dining; Live band; Dekorasi elegan; Souvenir; Koordinator acara,False
+157,Paket Gala Dinner - Standar 450 peserta,76500000,450,Venue premium; Katering fine dining; Live band; Dekorasi elegan; Souvenir; Koordinator acara,False
+158,Paket Gala Dinner - Standar 600 peserta,93000000,600,Venue premium; Katering fine dining; Live band; Dekorasi elegan; Souvenir; Koordinator acara,False
+159,Paket Gala Dinner - Plus 150 peserta,50050000,150,Venue premium; Katering fine dining; Live band; Dekorasi elegan; Souvenir; Koordinator acara dan meja informasi,False
+160,Paket Gala Dinner - Plus 225 peserta,59500000,225,Venue premium; Katering fine dining; Live band; Dekorasi elegan; Souvenir; Koordinator acara dan meja informasi,False
+161,Paket Gala Dinner - Plus 300 peserta,69000000,300,Venue premium; Katering fine dining; Live band; Dekorasi elegan; Souvenir; Koordinator acara dan meja informasi,False
+162,Paket Gala Dinner - Plus 375 peserta,78500000,375,Venue premium; Katering fine dining; Live band; Dekorasi elegan; Souvenir; Koordinator acara dan meja informasi,False
+163,Paket Gala Dinner - Plus 450 peserta,88000000,450,Venue premium; Katering fine dining; Live band; Dekorasi elegan; Souvenir; Koordinator acara dan meja informasi,False
+164,Paket Gala Dinner - Plus 600 peserta,106950000,600,Venue premium; Katering fine dining; Live band; Dekorasi elegan; Souvenir; Koordinator acara dan meja informasi,False
+165,Paket Gala Dinner - Premium 150 peserta,56550000,150,"Venue premium; Katering fine dining; Live band; Dekorasi elegan; Souvenir; Koordinator acara, meja informasi dan dokumentasi tambahan",False
+166,Paket Gala Dinner - Premium 225 peserta,67300000,225,"Venue premium; Katering fine dining; Live band; Dekorasi elegan; Souvenir; Koordinator acara, meja informasi dan dokumentasi tambahan",False
+167,Paket Gala Dinner - Premium 300 peserta,78000000,300,"Venue premium; Katering fine dining; Live band; Dekorasi elegan; Souvenir; Koordinator acara, meja informasi dan dokumentasi tambahan",False
+168,Paket Gala Dinner - Premium 375 peserta,88700000,375,"Venue premium; Katering fine dining; Live band; Dekorasi elegan; Souvenir; Koordinator acara, meja informasi dan dokumentasi tambahan",False
+169,Paket Gala Dinner - Premium 450 peserta,99450000,450,"Venue premium; Katering fine dining; Live band; Dekorasi elegan; Souvenir; Koordinator acara, meja informasi dan dokumentasi tambahan",False
+170,Paket Gala Dinner - Premium 600 peserta,120900000,600,"Venue premium; Katering fine dining; Live band; Dekorasi elegan; Souvenir; Koordinator acara, meja informasi dan dokumentasi tambahan",False
+171,Paket Gala Dinner - Prioritas 150 peserta,63100000,150,"Venue premium; Katering fine dining; Live band; Dekorasi elegan; Souvenir; Koordinator khusus, meja informasi dan kru cadangan",False
+172,Paket Gala Dinner - Prioritas 225 peserta,75050000,225,"Venue premium; Katering fine dining; Live band; Dekorasi elegan; Souvenir; Koordinator khusus, meja informasi dan kru cadangan",False
+173,Paket Gala Dinner - Prioritas 300 peserta,87000000,300,"Venue premium; Katering fine dining; Live band; Dekorasi elegan; Souvenir; Koordinator khusus, meja informasi dan kru cadangan",False
+174,Paket Gala Dinner - Prioritas 375 peserta,98950000,375,"Venue premium; Katering fine dining; Live band; Dekorasi elegan; Souvenir; Koordinator khusus, meja informasi dan kru cadangan",False
+175,Paket Gala Dinner - Prioritas 450 peserta,110900000,450,"Venue premium; Katering fine dining; Live band; Dekorasi elegan; Souvenir; Koordinator khusus, meja informasi dan kru cadangan",False
+176,Paket Gala Dinner - Prioritas 600 peserta,134850000,600,"Venue premium; Katering fine dining; Live band; Dekorasi elegan; Souvenir; Koordinator khusus, meja informasi dan kru cadangan",False
+177,Paket Pameran & Bazar - Standar 125 peserta,18150000,125,Booth stand; Listrik & penerangan; Panitia lapangan; Promosi media sosial; Keamanan; Koordinator acara,False
+178,Paket Pameran & Bazar - Standar 188 peserta,21550000,188,Booth stand; Listrik & penerangan; Panitia lapangan; Promosi media sosial; Keamanan; Koordinator acara,False
+179,Paket Pameran & Bazar - Standar 250 peserta,25000000,250,Booth stand; Listrik & penerangan; Panitia lapangan; Promosi media sosial; Keamanan; Koordinator acara,False
+180,Paket Pameran & Bazar - Standar 312 peserta,28450000,312,Booth stand; Listrik & penerangan; Panitia lapangan; Promosi media sosial; Keamanan; Koordinator acara,False
+181,Paket Pameran & Bazar - Standar 375 peserta,31850000,375,Booth stand; Listrik & penerangan; Panitia lapangan; Promosi media sosial; Keamanan; Koordinator acara,False
+182,Paket Pameran & Bazar - Standar 500 peserta,38750000,500,Booth stand; Listrik & penerangan; Panitia lapangan; Promosi media sosial; Keamanan; Koordinator acara,False
+183,Paket Pameran & Bazar - Plus 125 peserta,20850000,125,Booth stand; Listrik & penerangan; Panitia lapangan; Promosi media sosial; Keamanan; Koordinator acara dan meja informasi,False
+184,Paket Pameran & Bazar - Plus 188 peserta,24800000,188,Booth stand; Listrik & penerangan; Panitia lapangan; Promosi media sosial; Keamanan; Koordinator acara dan meja informasi,False
+185,Paket Pameran & Bazar - Plus 250 peserta,28750000,250,Booth stand; Listrik & penerangan; Panitia lapangan; Promosi media sosial; Keamanan; Koordinator acara dan meja informasi,False
+186,Paket Pameran & Bazar - Plus 312 peserta,32700000,312,Booth stand; Listrik & penerangan; Panitia lapangan; Promosi media sosial; Keamanan; Koordinator acara dan meja informasi,False
+187,Paket Pameran & Bazar - Plus 375 peserta,36650000,375,Booth stand; Listrik & penerangan; Panitia lapangan; Promosi media sosial; Keamanan; Koordinator acara dan meja informasi,False
+188,Paket Pameran & Bazar - Plus 500 peserta,44550000,500,Booth stand; Listrik & penerangan; Panitia lapangan; Promosi media sosial; Keamanan; Koordinator acara dan meja informasi,False
+189,Paket Pameran & Bazar - Premium 125 peserta,23550000,125,"Booth stand; Listrik & penerangan; Panitia lapangan; Promosi media sosial; Keamanan; Koordinator acara, meja informasi dan dokumentasi tambahan",False
+190,Paket Pameran & Bazar - Premium 188 peserta,28050000,188,"Booth stand; Listrik & penerangan; Panitia lapangan; Promosi media sosial; Keamanan; Koordinator acara, meja informasi dan dokumentasi tambahan",False
+191,Paket Pameran & Bazar - Premium 250 peserta,32500000,250,"Booth stand; Listrik & penerangan; Panitia lapangan; Promosi media sosial; Keamanan; Koordinator acara, meja informasi dan dokumentasi tambahan",False
+192,Paket Pameran & Bazar - Premium 312 peserta,36950000,312,"Booth stand; Listrik & penerangan; Panitia lapangan; Promosi media sosial; Keamanan; Koordinator acara, meja informasi dan dokumentasi tambahan",False
+193,Paket Pameran & Bazar - Premium 375 peserta,41450000,375,"Booth stand; Listrik & penerangan; Panitia lapangan; Promosi media sosial; Keamanan; Koordinator acara, meja informasi dan dokumentasi tambahan",False
+194,Paket Pameran & Bazar - Premium 500 peserta,50400000,500,"Booth stand; Listrik & penerangan; Panitia lapangan; Promosi media sosial; Keamanan; Koordinator acara, meja informasi dan dokumentasi tambahan",False
+195,Paket Pameran & Bazar - Prioritas 125 peserta,26300000,125,"Booth stand; Listrik & penerangan; Panitia lapangan; Promosi media sosial; Keamanan; Koordinator khusus, meja informasi dan kru cadangan",False
+196,Paket Pameran & Bazar - Prioritas 188 peserta,31250000,188,"Booth stand; Listrik & penerangan; Panitia lapangan; Promosi media sosial; Keamanan; Koordinator khusus, meja informasi dan kru cadangan",False
+197,Paket Pameran & Bazar - Prioritas 250 peserta,36250000,250,"Booth stand; Listrik & penerangan; Panitia lapangan; Promosi media sosial; Keamanan; Koordinator khusus, meja informasi dan kru cadangan",False
+198,Paket Pameran & Bazar - Prioritas 312 peserta,41250000,312,"Booth stand; Listrik & penerangan; Panitia lapangan; Promosi media sosial; Keamanan; Koordinator khusus, meja informasi dan kru cadangan",False
+199,Paket Pameran & Bazar - Prioritas 375 peserta,46200000,375,"Booth stand; Listrik & penerangan; Panitia lapangan; Promosi media sosial; Keamanan; Koordinator khusus, meja informasi dan kru cadangan",False
+200,Paket Pameran & Bazar - Prioritas 500 peserta,56200000,500,"Booth stand; Listrik & penerangan; Panitia lapangan; Promosi media sosial; Keamanan; Koordinator khusus, meja informasi dan kru cadangan",False

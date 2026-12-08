@@ -1,0 +1,12 @@
+﻿id_pesanan,nama_pelanggan,tanggal_acara,lokasi,peserta,id_paket,nama_paket,harga_paket,status,tim,anggaran,dibayar,tenggat_lunas,item_gudang,pembelian
+1,Budi Santoso,2027-01-09,"Surabaya, Balai Pemuda",45,1,Paket Ulang Tahun Ceria,5000000,Dikonfirmasi,TIM-A,0,0,,[],[]
+2,PT Maju Bersama,2027-01-16,"Surabaya, Hotel Majapahit",90,2,Paket Gathering Kantor,12000000,Dikonfirmasi,TIM-A,0,0,,[],[]
+3,Siti Rahmawati,2027-01-23,"Sidoarjo, Gedung Serbaguna",140,4,Paket Pernikahan Intimate,35000000,Dikonfirmasi,TIM-A,0,0,,[],[]
+4,Universitas Nusantara,2027-02-06,"Malang, Aula Kampus",140,3,Paket Seminar & Workshop,15000000,Dikonfirmasi,TIM-A,0,10000000,2027-02-06,[],[]
+5,Rina Kusuma,2027-02-13,"Gresik, Villa Bukit Indah",180,6,Paket Wisuda & Perpisahan,20000000,Ditolak,TIM-A,0,0,,[],[]
+6,Dimas Pratama,2027-01-16,"Surabaya, Gedung Grahadi",80,2,Paket Gathering Kantor,12000000,Menunggu,TIM-A,0,0,,[],[]
+7,CV Karya Mandiri,2027-02-20,"Surabaya, Ciputra World",400,5,Paket Pernikahan Grand,85000000,Dikonfirmasi,TIM-A,0,0,,[],[]
+8,Yayasan Bina Cerdas,2027-03-06,"Mojokerto, Aula Kabupaten",120,3,Paket Seminar & Workshop,15000000,Ditolak,TIM-A,0,0,,[],[]
+9,Agus Wijaya,2027-03-13,"Surabaya, Taman Bungkul",40,1,Paket Ulang Tahun Ceria,5000000,Menunggu,TIM-A,0,0,,[],[]
+10,Putri Anggraini,2027-03-20,"Sidoarjo, Hotel Utami",130,4,Paket Pernikahan Intimate,35000000,Dikonfirmasi,TIM-A,0,0,,[],[]
+11,asasd,2026-12-08,ddassd,1,2,Paket Gathering Kantor,12000000,Dikonfirmasi,TIM-A,12425000,12425000,2026-12-08,"[{""id"": 1, ""nama"": ""Kursi"", ""prioritas"": 0, ""harga_satuan"": 15000, ""jumlah_unit"": 5}, {""id"": 2, ""nama"": ""Lighting"", ""prioritas"": 0, ""harga_satuan"": 350000, ""jumlah_unit"": 1}]",[]
