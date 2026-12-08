@@ -1,8 +1,8 @@
 from dataclasses import replace
 from datetime import date, datetime
 
-from Siap_Acara_GitHub.models import DIKONFIRMASI, MENUNGGU, KruProyek, ItemTambahan, Paket, PerlengkapanTambahan, Pesanan, Tugas
-from Siap_Acara_GitHub.penyimpanan_csv import PenyimpananCSV
+from models import DIKONFIRMASI, MENUNGGU, KruProyek, ItemTambahan, Paket, PerlengkapanTambahan, Pesanan, Tugas
+from penyimpanan_csv import PenyimpananCSV
 
 
 def teks_wajib(nilai, label):
