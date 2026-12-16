@@ -1,8 +1,8 @@
 from dataclasses import replace
 from datetime import date, datetime
 
-from models import DIKONFIRMASI, MENUNGGU, KruProyek, ItemTambahan, Paket, PerlengkapanTambahan, Pesanan, Tugas
-from penyimpanan_csv import PenyimpananCSV
+from models.models import DIKONFIRMASI, MENUNGGU, KruProyek, ItemTambahan, Paket, PerlengkapanTambahan, Pesanan, Tugas
+from repositories.penyimpanan_csv import PenyimpananCSV
 
 
 def teks_wajib(nilai, label):
@@ -25,7 +25,6 @@ def sebagai_tanggal(nilai):
     raise ValueError("Gunakan tanggal dengan format YYYY-MM-DD.")
 
 
-# Harga satuan (Rp) dan kapasitas gudang. None menandakan layanan.
 GUDANG = {
     "Kursi": (15_000, 600), "Dekorasi": (750_000, 3), "Sound": (500_000, 2),
     "Lighting": (350_000, 3), "Panggung": (1_000_000, 2), "Tenda": (500_000, 5),
@@ -47,8 +46,21 @@ class VendorEO:
         self.muat_ulang()
 
     def muat_ulang(self):
+        self.kru_tim = self.penyimpanan.muat_kru_tim()
         self.paket = self.penyimpanan.muat_paket()
         self.pesanan = self.penyimpanan.muat_pesanan()
+        ada_perubahan = False
+        for pesanan in self.pesanan.values():
+            if pesanan.get_status() == DIKONFIRMASI and not pesanan.kru:
+                self._isi_kru_default(pesanan)
+                ada_perubahan = True
+        if ada_perubahan:
+            self._simpan(self.penyimpanan.simpan_kru, self.pesanan)
+
+    def _isi_kru_default(self, pesanan):
+        anggota_tim = self.kru_tim.get(pesanan.tim, ())
+        for nomor, (nama, divisi, honor) in enumerate(anggota_tim, 1):
+            pesanan.kru[nomor] = KruProyek(nomor, nama, divisi, honor, False)
 
     def simpan_paket(self, nama, harga, kapasitas, fasilitas, id_paket=None):
         nama = teks_wajib(nama, "Nama paket")
@@ -99,6 +111,8 @@ class VendorEO:
     def _simpan_pesanan_baru(self, pesanan):
         self.pesanan[pesanan.id_pesanan] = pesanan
         self._simpan(self.penyimpanan.simpan_pesanan, self.pesanan)
+        if pesanan.kru:
+            self._simpan(self.penyimpanan.simpan_kru, self.pesanan)
         return pesanan
 
     def ambil_pesanan(self, id_pesanan):
@@ -119,6 +133,9 @@ class VendorEO:
             raise ValueError("Hanya pesanan Menunggu yang bisa dikonfirmasi.")
         self._validasi_jadwal(pesanan)
         pesanan.konfirmasi()
+        if not pesanan.kru:
+            self._isi_kru_default(pesanan)
+            self._simpan(self.penyimpanan.simpan_kru, self.pesanan)
         self._simpan(self.penyimpanan.simpan_pesanan, self.pesanan)
 
     def _validasi_jadwal(self, pesanan):
@@ -160,6 +177,7 @@ class VendorEO:
         self._validasi_pembayaran(pesanan, dibayar)
         self._validasi_jadwal(pesanan)
         pesanan.konfirmasi()
+        self._isi_kru_default(pesanan)
         return self._simpan_pesanan_baru(pesanan)
 
     def proyek_aktif(self, identitas):
@@ -207,13 +225,22 @@ class VendorEO:
             raise ValueError("Checklist tersedia setelah pesanan dikonfirmasi.")
         return pesanan.get_todo_list()
 
-    def tambah_tugas(self, id_pesanan, judul, tenggat, keterangan, divisi=()):
+    def tambah_tugas(self, id_pesanan, judul, tenggat, keterangan, divisi=(), penting=False):
         judul = teks_wajib(judul, "Judul tugas")
         tenggat = sebagai_tanggal(tenggat)
         daftar = self.checklist(id_pesanan)
         if any(nama not in DIVISI for nama in divisi):
             raise ValueError("Divisi tidak dikenal.")
-        daftar.tambah_tugas(Tugas(daftar.id_baru(), judul, tenggat, keterangan, divisi=tuple(divisi)))
+        daftar.tambah_tugas(
+            Tugas(
+                daftar.id_baru(),
+                judul,
+                tenggat,
+                keterangan,
+                divisi=tuple(divisi),
+                penting=bool(penting),
+            )
+        )
         self._simpan(self.penyimpanan.simpan_tugas, self.pesanan)
 
     def tandai_selesai(self, id_pesanan, tugas_id):
@@ -286,3 +313,34 @@ class VendorEO:
                 raise ValueError("Biaya tambahan tidak boleh negatif.")
             total += biaya
         return total
+
+    def tambah_tugas(self, id_pesanan, judul, tenggat, keterangan="", divisi=(), jam="", penting=False):
+        pesanan = self.ambil_pesanan(id_pesanan)
+        if not judul or not judul.strip():
+            raise ValueError("Judul tugas tidak boleh kosong.")
+
+        # Otomatis cari id_kru yang divisinya cocok dengan divisi tugas
+        id_kru_otomatis = 0
+        if divisi and hasattr(pesanan, "kru"):
+            for kru in pesanan.kru.values():
+                if kru.divisi in divisi:
+                    id_kru_otomatis = kru.id
+                    break
+
+        todo = pesanan.get_todo_list()
+        id_baru = max((t.id for t in todo.get_daftar_tugas()), default=0) + 1
+
+        tugas_baru = Tugas(
+            id=id_baru,
+            judul=judul.strip(),
+            tenggat=tenggat,
+            keterangan=keterangan,
+            selesai=False,
+            divisi=tuple(divisi),
+            id_kru=id_kru_otomatis,
+            jam=jam,
+            penting=penting,
+        )
+        todo.tambah_tugas(tugas_baru)
+        self._simpan()
+        return tugas_baru

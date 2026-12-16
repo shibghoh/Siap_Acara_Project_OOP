@@ -1,24 +1,20 @@
 from datetime import date
 from pathlib import Path
-from time import monotonic
 import tkinter as tk
 from tkinter import font as tkfont
 from tkinter import messagebox
 import customtkinter as ctk
 
-from proyek_gui import FrameDaftarProyek, FrameDashboard
-from kru_gui import FrameKru, rupiah
-from models import DIKONFIRMASI
-from vendor_services import GUDANG, TIM, VendorEO
-from operasional_gui import FrameChecklist, FramePaket, FrameStok
+from ui.proyek_gui import FrameDaftarProyek, FrameDashboard
+from ui.kru_gui import FrameKru, rupiah
+from models.models import DIKONFIRMASI
+from services.vendor_services import GUDANG, TIM, VendorEO
+from ui.operasional_gui import FrameChecklist, FramePaket, FrameStok
 
 ctk.set_appearance_mode("light")
 ctk.set_default_color_theme(str(Path(__file__).with_name("tema_siap_acara.json")))
 
 
-# =====================================================================
-# TAB 1: BUAT PROYEK BARU
-# =====================================================================
 class FrameBuatProyek(ctk.CTkScrollableFrame):
     def __init__(self, master, vendor, on_proyek_dibuat):
         super().__init__(master, fg_color="transparent")
@@ -27,11 +23,9 @@ class FrameBuatProyek(ctk.CTkScrollableFrame):
         self.keranjang_item = {}
         self.map_paket = {}
 
-        # Bagi layar menjadi 2 kolom seimbang (Kiri: Data Klien, Kanan: Paket & Item)
         self.grid_columnconfigure(0, weight=1)
         self.grid_columnconfigure(1, weight=1)
 
-        # --- KOLOM KIRI: DATA KLIEN & JADWAL ---
         kiri = ctk.CTkFrame(self)
         kiri.grid(row=0, column=0, sticky="nsew", padx=(10, 6), pady=10)
         kiri.grid_columnconfigure(0, weight=1)
@@ -77,7 +71,6 @@ class FrameBuatProyek(ctk.CTkScrollableFrame):
         self.entry_tenggat.insert(0, date.today().isoformat())
         self.entry_tenggat.grid(row=16, column=0, sticky="ew", padx=12, pady=(0, 12))
 
-        # --- KOLOM KANAN: PAKET & PERLENGKAPAN TAMBAHAN ---
         kanan = ctk.CTkFrame(self)
         kanan.grid(row=0, column=1, sticky="nsew", padx=(6, 10), pady=10)
         kanan.grid_columnconfigure(0, weight=1)
@@ -116,7 +109,8 @@ class FrameBuatProyek(ctk.CTkScrollableFrame):
         self.box_item.configure(state="disabled")
 
         ctk.CTkButton(
-            kanan, text="Reset Item Tambahan", fg_color="#E4ECFB", hover_color="#D3E1FC", text_color="#24477D", command=self.reset_item
+            kanan, text="Reset Item Tambahan", fg_color="#E4ECFB", hover_color="#D3E1FC",
+            text_color="#24477D", command=self.reset_item
         ).grid(row=8, column=0, sticky="ew", padx=12, pady=(0, 12))
 
         self.label_total = ctk.CTkLabel(
@@ -210,9 +204,6 @@ class FrameBuatProyek(ctk.CTkScrollableFrame):
             messagebox.showerror("Gagal Menyimpan", str(err))
 
 
-# =====================================================================
-# TAB 3: DETAIL KEUANGAN & PELUNASAN PROYEK
-# =====================================================================
 class FrameKeuangan(ctk.CTkScrollableFrame):
     def __init__(self, master, vendor, on_data_berubah):
         super().__init__(master, fg_color="transparent")
@@ -220,75 +211,117 @@ class FrameKeuangan(ctk.CTkScrollableFrame):
         self.on_data_berubah = on_data_berubah
         self.map_proyek = {}
 
-        self.grid_columnconfigure(0, weight=1)
-        self.grid_columnconfigure(1, weight=1)
+        self.grid_columnconfigure(0, weight=1, uniform="keuangan_col")
+        self.grid_columnconfigure(1, weight=1, uniform="keuangan_col")
 
-        # --- Baris Atas: Dropdown Pilih Proyek ---
-        bar_pilih = ctk.CTkFrame(self)
-        bar_pilih.grid(row=0, column=0, columnspan=2, sticky="ew", padx=10, pady=(10, 6))
+        # Bar Pilih Proyek
+        bar_pilih = ctk.CTkFrame(self, border_width=1, border_color="#CADDE8")
+        bar_pilih.grid(row=0, column=0, columnspan=2, sticky="ew", padx=10, pady=(10, 8))
         bar_pilih.grid_columnconfigure(1, weight=1)
 
         ctk.CTkLabel(
-            bar_pilih, text="Pilih Proyek:", font=ctk.CTkFont(weight="bold")
-        ).grid(row=0, column=0, padx=12, pady=10)
+            bar_pilih, text="Pilih Proyek Aktif:", font=ctk.CTkFont(size=15, weight="bold")
+        ).grid(row=0, column=0, padx=14, pady=12)
 
         self.menu_proyek = ctk.CTkOptionMenu(
-            bar_pilih, height=35, values=["Belum ada proyek"], command=self.tampilkan_keuangan
+            bar_pilih, height=36, values=["Belum ada proyek"], command=self.tampilkan_keuangan
         )
-        self.menu_proyek.grid(row=0, column=1, sticky="ew", padx=(0, 12), pady=10)
+        self.menu_proyek.grid(row=0, column=1, sticky="ew", padx=(0, 14), pady=12)
 
-        # --- Kolom Kiri: Belanja / Kebutuhan Tambahan Proyek ---
-        kiri = ctk.CTkFrame(self)
-        kiri.grid(row=1, column=0, sticky="nsew", padx=(10, 6), pady=6)
+        # ================= KOLOM KIRI: BELANJA TAMBAHAN =================
+        kiri = ctk.CTkFrame(self, border_width=1, border_color="#CADDE8")
+        kiri.grid(row=1, column=0, sticky="nsew", padx=(10, 6), pady=4)
         kiri.grid_columnconfigure(0, weight=1)
 
         ctk.CTkLabel(
-            kiri, text="Kebutuhan / Belanja Tambahan Proyek", font=ctk.CTkFont(size=19, weight="bold")
-        ).grid(row=0, column=0, sticky="w", padx=12, pady=(10, 6))
+            kiri, text="Kebutuhan / Belanja Tambahan Proyek",
+            font=ctk.CTkFont(size=18, weight="bold")
+        ).grid(row=0, column=0, sticky="w", padx=14, pady=(12, 2))
+        ctk.CTkLabel(
+            kiri, text="Item di bawah ini otomatis ditambahkan ke tagihan klien.",
+            text_color="#426176", font=ctk.CTkFont(size=13)
+        ).grid(row=1, column=0, sticky="w", padx=14, pady=(0, 10))
 
-        self.list_belanja = ctk.CTkFrame(kiri)
-        self.list_belanja.grid(row=1, column=0, sticky="ew", padx=12, pady=(0, 10))
+        self.list_belanja = ctk.CTkFrame(
+            kiri, fg_color="#F4F9FC", corner_radius=8, border_width=1, border_color="#CADDE8"
+        )
+        self.list_belanja.grid(row=2, column=0, sticky="ew", padx=14, pady=(0, 12))
         self.list_belanja.grid_columnconfigure(0, weight=1)
 
-        ctk.CTkLabel(kiri, text="Tambah Kebutuhan Baru:").grid(row=2, column=0, sticky="w", padx=12)
-        self.entry_barang = ctk.CTkEntry(kiri, height=35, placeholder_text="Nama Barang / Kebutuhan")
-        self.entry_barang.grid(row=3, column=0, sticky="ew", padx=12, pady=(2, 6))
-
-        self.entry_jumlah = ctk.CTkEntry(kiri, height=35, placeholder_text="Jumlah (Qty)")
-        self.entry_jumlah.insert(0, "1")
-        self.entry_jumlah.grid(row=4, column=0, sticky="ew", padx=12, pady=(0, 6))
-
-        self.entry_harga = ctk.CTkEntry(kiri, height=35, placeholder_text="Harga Satuan (Rp)")
-        self.entry_harga.grid(row=5, column=0, sticky="ew", padx=12, pady=(0, 8))
-
-        ctk.CTkButton(
-            kiri, text="+ Tambah ke Tagihan Proyek", command=self.tambah_belanja
-        ).grid(row=6, column=0, sticky="ew", padx=12, pady=(0, 12))
-
-        # --- Kolom Kanan: Ringkasan Tagihan & Update Pembayaran ---
-        kanan = ctk.CTkFrame(self)
-        kanan.grid(row=1, column=1, sticky="nsew", padx=(6, 10), pady=6)
-        kanan.grid_columnconfigure(0, weight=1)
+        form_beli = ctk.CTkFrame(kiri, fg_color="#F8FBFD", corner_radius=8, border_width=1, border_color="#E2EEF4")
+        form_beli.grid(row=3, column=0, sticky="ew", padx=14, pady=(0, 14))
+        form_beli.grid_columnconfigure((0, 1), weight=1)
 
         ctk.CTkLabel(
-            kanan, text="Rincian Tagihan & Status Pembayaran", font=ctk.CTkFont(size=19, weight="bold")
-        ).grid(row=0, column=0, sticky="w", padx=12, pady=(10, 6))
+            form_beli, text="+ Tambah Item Kebutuhan Baru", font=ctk.CTkFont(size=14, weight="bold")
+        ).grid(row=0, column=0, columnspan=2, sticky="w", padx=12, pady=(10, 6))
 
-        self.box_rincian = ctk.CTkTextbox(kanan, height=210, font=ctk.CTkFont(size=16))
-        self.box_rincian.grid(row=1, column=0, sticky="ew", padx=12, pady=(0, 10))
+        self.entry_barang = ctk.CTkEntry(form_beli, height=36, placeholder_text="Nama Barang / Kebutuhan")
+        self.entry_barang.grid(row=1, column=0, columnspan=2, sticky="ew", padx=12, pady=(0, 6))
 
-        ctk.CTkLabel(kanan, text="Total Uang Masuk / Sudah Dibayar (Rp):").grid(row=2, column=0, sticky="w", padx=12)
-        self.entry_dibayar = ctk.CTkEntry(kanan, height=35)
-        self.entry_dibayar.grid(row=3, column=0, sticky="ew", padx=12, pady=(2, 8))
+        self.entry_jumlah = ctk.CTkEntry(form_beli, height=36, placeholder_text="Jumlah (Qty)")
+        self.entry_jumlah.insert(0, "1")
+        self.entry_jumlah.grid(row=2, column=0, sticky="ew", padx=(12, 4), pady=(0, 8))
 
-        ctk.CTkLabel(kanan, text="Tenggat Bayar Lunas (YYYY-MM-DD):").grid(row=4, column=0, sticky="w", padx=12)
-        self.entry_tenggat = ctk.CTkEntry(kanan, height=35)
-        self.entry_tenggat.grid(row=5, column=0, sticky="ew", padx=12, pady=(2, 10))
+        self.entry_harga = ctk.CTkEntry(form_beli, height=36, placeholder_text="Harga Satuan (Rp)")
+        self.entry_harga.grid(row=2, column=1, sticky="ew", padx=(4, 12), pady=(0, 8))
 
         ctk.CTkButton(
-            kanan, text="Simpan Perubahan Pembayaran", fg_color="green", hover_color="darkgreen",
+            form_beli, text="+ Masukkan ke Tagihan Proyek", height=36,
+            font=ctk.CTkFont(size=14, weight="bold"),
+            command=self.tambah_belanja
+        ).grid(row=3, column=0, columnspan=2, sticky="ew", padx=12, pady=(0, 12))
+
+        # ================= KOLOM KANAN: RINCIAN TAGIHAN VISUAL =================
+        kanan = ctk.CTkFrame(self, border_width=1, border_color="#CADDE8")
+        kanan.grid(row=1, column=1, sticky="nsew", padx=(6, 10), pady=4)
+        kanan.grid_columnconfigure(0, weight=1)
+
+        header_tagihan = ctk.CTkFrame(kanan, fg_color="transparent")
+        header_tagihan.grid(row=0, column=0, sticky="ew", padx=14, pady=(12, 6))
+        header_tagihan.grid_columnconfigure(0, weight=1)
+
+        ctk.CTkLabel(
+            header_tagihan, text="Rincian Tagihan & Status Pembayaran",
+            font=ctk.CTkFont(size=18, weight="bold")
+        ).grid(row=0, column=0, sticky="w")
+
+        self.badge_status = ctk.CTkLabel(
+            header_tagihan, text="—", fg_color="#E2F0F6", text_color="#102E42",
+            corner_radius=6, padx=10, pady=3, font=ctk.CTkFont(size=13, weight="bold")
+        )
+        self.badge_status.grid(row=0, column=1, sticky="e")
+
+        self.wadah_rincian = ctk.CTkFrame(kanan, fg_color="transparent")
+        self.wadah_rincian.grid(row=1, column=0, sticky="ew", padx=14, pady=(0, 10))
+        self.wadah_rincian.grid_columnconfigure(0, weight=1)
+
+        form_bayar = ctk.CTkFrame(kanan, fg_color="#F8FBFD", corner_radius=8, border_width=1, border_color="#E2EEF4")
+        form_bayar.grid(row=2, column=0, sticky="ew", padx=14, pady=(0, 14))
+        form_bayar.grid_columnconfigure((0, 1), weight=1)
+
+        ctk.CTkLabel(
+            form_bayar, text="Perbarui Pembayaran Klien", font=ctk.CTkFont(size=14, weight="bold")
+        ).grid(row=0, column=0, columnspan=2, sticky="w", padx=12, pady=(10, 6))
+
+        ctk.CTkLabel(form_bayar, text="Total Uang Masuk (Rp):", font=ctk.CTkFont(size=13)).grid(
+            row=1, column=0, sticky="w", padx=(12, 4)
+        )
+        self.entry_dibayar = ctk.CTkEntry(form_bayar, height=36)
+        self.entry_dibayar.grid(row=2, column=0, sticky="ew", padx=(12, 4), pady=(2, 10))
+
+        ctk.CTkLabel(form_bayar, text="Tenggat Lunas (YYYY-MM-DD):", font=ctk.CTkFont(size=13)).grid(
+            row=1, column=1, sticky="w", padx=(4, 12)
+        )
+        self.entry_tenggat = ctk.CTkEntry(form_bayar, height=36)
+        self.entry_tenggat.grid(row=2, column=1, sticky="ew", padx=(4, 12), pady=(2, 10))
+
+        ctk.CTkButton(
+            form_bayar, text="Simpan Perubahan Pembayaran", height=38,
+            fg_color="#16803D", hover_color="#126630",
+            font=ctk.CTkFont(size=14, weight="bold"),
             command=self.simpan_pembayaran
-        ).grid(row=6, column=0, sticky="ew", padx=12, pady=(0, 12))
+        ).grid(row=3, column=0, columnspan=2, sticky="ew", padx=12, pady=(0, 12))
 
     def refresh(self, pilih_id=None):
         self.map_proyek = {
@@ -321,46 +354,122 @@ class FrameKeuangan(ctk.CTkScrollableFrame):
     def tampilkan_keuangan(self, _=None):
         for widget in self.list_belanja.winfo_children():
             widget.destroy()
+        for widget in self.wadah_rincian.winfo_children():
+            widget.destroy()
 
         p = self.proyek_terpilih()
-        self.box_rincian.configure(state="normal")
-        self.box_rincian.delete("1.0", "end")
-
         if not p:
-            self.box_rincian.insert("end", "Belum ada proyek yang dipilih.")
-            self.box_rincian.configure(state="disabled")
+            self.badge_status.configure(text="TIDAK ADA PROYEK", fg_color="#EBEDEF", text_color="#464E57")
+            ctk.CTkLabel(self.list_belanja, text="Pilih proyek terlebih dahulu.", text_color="#426176").grid(
+                row=0, column=0, padx=12, pady=14
+            )
+            ctk.CTkLabel(self.wadah_rincian, text="Belum ada proyek yang dipilih.", text_color="#426176").grid(
+                row=0, column=0, pady=20
+            )
             return
 
-        # Tampilkan daftar belanja tambahan
         if not p.pembelian:
-            ctk.CTkLabel(self.list_belanja, text="(Belum ada belanja tambahan)").grid(
-                row=0, column=0, padx=8, pady=6
-            )
+            ctk.CTkLabel(
+                self.list_belanja, text="Belum ada belanja tambahan pada proyek ini.",
+                text_color="#426176", font=ctk.CTkFont(size=13)
+            ).grid(row=0, column=0, padx=12, pady=14)
         else:
             for baris, item in enumerate(p.pembelian):
-                teks = f"{item.nama} ({item.jumlah_unit} x Rp{item.harga_satuan:,}) = Rp{item.hitung_biaya():,}"
-                ctk.CTkLabel(self.list_belanja, text=teks).grid(row=baris, column=0, sticky="w", padx=8, pady=4)
-                ctk.CTkButton(
-                    self.list_belanja, text="Hapus", width=60, fg_color="#dc2626",
-                    command=lambda iid=item.id: self.hapus_belanja(iid)
-                ).grid(row=baris, column=1, padx=8, pady=4)
+                row_card = ctk.CTkFrame(self.list_belanja, fg_color="#FFFFFF", corner_radius=6)
+                row_card.grid(
+                    row=baris, column=0, sticky="ew", padx=8,
+                    pady=(8 if baris == 0 else 3, 8 if baris == len(p.pembelian) - 1 else 3)
+                )
+                row_card.grid_columnconfigure(0, weight=1)
 
-        # Tampilkan rincian angka
+                ctk.CTkLabel(
+                    row_card, text=item.nama, anchor="w", font=ctk.CTkFont(size=14, weight="bold")
+                ).grid(row=0, column=0, sticky="w", padx=10, pady=(6, 0))
+
+                ctk.CTkLabel(
+                    row_card,
+                    text=f"{item.jumlah_unit} unit × {rupiah(item.harga_satuan)}  =  {rupiah(item.hitung_biaya())}",
+                    anchor="w", text_color="#096788", font=ctk.CTkFont(size=13, weight="bold")
+                ).grid(row=1, column=0, sticky="w", padx=10, pady=(0, 6))
+
+                ctk.CTkButton(
+                    row_card, text="Hapus", width=64, height=28,
+                    fg_color="#FEE2E2", hover_color="#FECACA", text_color="#991B1B",
+                    font=ctk.CTkFont(size=12, weight="bold"),
+                    command=lambda iid=item.id: self.hapus_belanja(iid)
+                ).grid(row=0, column=1, rowspan=2, padx=10)
+
+        warna_badge = {
+            "LUNAS": ("#DCFCE7", "#166534"),
+            "DP / CICILAN": ("#FEF3C7", "#92400E"),
+            "BELUM BAYAR": ("#FEE2E2", "#991B1B"),
+        }
+        bg_b, fg_b = warna_badge.get(p.status_bayar, ("#E2F0F6", "#102E42"))
+        self.badge_status.configure(text=p.status_bayar, fg_color=bg_b, text_color=fg_b)
+
+        kartu_3 = ctk.CTkFrame(self.wadah_rincian, fg_color="transparent")
+        kartu_3.grid(row=0, column=0, sticky="ew", pady=(0, 8))
+        kartu_3.grid_columnconfigure((0, 1, 2), weight=1, uniform="kpi_fin")
+
+        sisa_bg, sisa_fg = ("#DCFCE7", "#166534") if p.sisa_tagihan == 0 else ("#FEF3C7", "#92400E")
+        for idx, (judul_k, nilai_k, bg_k, fg_k) in enumerate((
+            ("TOTAL TAGIHAN", rupiah(p.total_tagihan), "#E6F3FA", "#096788"),
+            ("SUDAH DIBAYAR", rupiah(p.dibayar), "#DCFCE7", "#166534"),
+            ("SISA TAGIHAN", rupiah(p.sisa_tagihan), sisa_bg, sisa_fg),
+        )):
+            box = ctk.CTkFrame(kartu_3, fg_color=bg_k, corner_radius=8)
+            box.grid(row=0, column=idx, sticky="nsew", padx=(0 if idx == 0 else 4, 0))
+            ctk.CTkLabel(
+                box, text=judul_k, text_color=fg_k, font=ctk.CTkFont(size=11, weight="bold")
+            ).pack(anchor="w", padx=10, pady=(7, 0))
+            ctk.CTkLabel(
+                box, text=nilai_k, text_color=fg_k, font=ctk.CTkFont(size=16, weight="bold")
+            ).pack(anchor="w", padx=10, pady=(1, 7))
+
+        rasio = (p.dibayar / p.total_tagihan) if p.total_tagihan > 0 else 1.0
+        prog_box = ctk.CTkFrame(self.wadah_rincian, fg_color="#F4F9FC", corner_radius=8)
+        prog_box.grid(row=1, column=0, sticky="ew", pady=(0, 8))
+        prog_box.grid_columnconfigure(0, weight=1)
+
+        ctk.CTkLabel(
+            prog_box,
+            text=f"Progres Pembayaran: {rasio * 100:.0f}%   (Tenggat: {p.tenggat_lunas or p.tanggal_acara})",
+            font=ctk.CTkFont(size=13, weight="bold"), text_color="#102E42"
+        ).grid(row=0, column=0, sticky="w", padx=12, pady=(6, 4))
+
+        bar_lunas = ctk.CTkProgressBar(prog_box, height=8, progress_color="#16803D" if rasio >= 1 else "#096788")
+        bar_lunas.set(min(1.0, max(0.0, rasio)))
+        bar_lunas.grid(row=1, column=0, sticky="ew", padx=12, pady=(0, 8))
+
+        tabel_komponen = ctk.CTkFrame(
+            self.wadah_rincian, fg_color="#FFFFFF", corner_radius=8, border_width=1, border_color="#CADDE8"
+        )
+        tabel_komponen.grid(row=2, column=0, sticky="ew")
+        tabel_komponen.grid_columnconfigure(0, weight=1)
+
         biaya_gudang = sum(i.hitung_biaya() for i in p.item_gudang)
         biaya_beli = sum(i.hitung_biaya() for i in p.pembelian)
-        rincian = (
-            f"Paket Dasar ({p.nama_paket})\n"
-            f"  Harga Paket       : Rp{p.harga_paket:,}\n"
-            f"  Item Gudang/Jasa  : Rp{biaya_gudang:,}\n"
-            f"  Belanja Tambahan  : Rp{biaya_beli:,}\n"
-            f"--------------------------------------\n"
-            f"  TOTAL TAGIHAN     : Rp{p.total_tagihan:,}\n"
-            f"  Sudah Dibayar     : Rp{p.dibayar:,}\n"
-            f"  SISA TAGIHAN      : Rp{p.sisa_tagihan:,}\n"
-            f"  Status Pembayaran : {p.status_bayar}"
-        )
-        self.box_rincian.insert("end", rincian)
-        self.box_rincian.configure(state="disabled")
+
+        baris_komponen = [
+            (f"Paket Dasar ({p.nama_paket})", rupiah(p.harga_paket), False),
+            (f"Perlengkapan / Jasa Gudang ({len(p.item_gudang)} item)", rupiah(biaya_gudang), False),
+            (f"Belanja Tambahan Proyek ({len(p.pembelian)} item)", rupiah(biaya_beli), False),
+            ("TOTAL TAGIHAN KLIEN", rupiah(p.total_tagihan), True),
+        ]
+        for idx_r, (nama_komp, nominal_komp, is_total) in enumerate(baris_komponen):
+            bg_row = "#E6F3FA" if is_total else ("#FFFFFF" if idx_r % 2 == 0 else "#F8FBFD")
+            row_f = ctk.CTkFrame(tabel_komponen, fg_color=bg_row, corner_radius=6 if is_total else 0)
+            row_f.grid(row=idx_r, column=0, sticky="ew", padx=2, pady=1)
+            row_f.grid_columnconfigure(0, weight=1)
+
+            font_row = ctk.CTkFont(size=14, weight="bold") if is_total else ctk.CTkFont(size=13)
+            warna_row = "#096788" if is_total else "#102E42"
+            ctk.CTkLabel(row_f, text=nama_komp, anchor="w", font=font_row, text_color=warna_row).grid(
+                row=0, column=0, sticky="w", padx=10, pady=6
+            )
+            ctk.CTkLabel(row_f, text=nominal_komp, anchor="e", font=font_row, text_color=warna_row).grid(
+                row=0, column=1, sticky="e", padx=10, pady=6
+            )
 
         self.entry_dibayar.delete(0, "end")
         self.entry_dibayar.insert(0, str(p.dibayar))
@@ -415,11 +524,6 @@ class FrameKeuangan(ctk.CTkScrollableFrame):
             messagebox.showerror("Gagal", str(err))
 
 
-
-
-# =====================================================================
-# JENDELA UTAMA APLIKASI
-# =====================================================================
 class App(ctk.CTk):
     def __init__(self, vendor=None):
         super().__init__()
@@ -439,26 +543,26 @@ class App(ctk.CTk):
 
         body = ctk.CTkFrame(self, fg_color="transparent")
         body.grid(row=1, column=0, sticky="nsew")
-        body.grid_columnconfigure(0, weight=1)
+        body.grid_columnconfigure(1, weight=1)
         body.grid_rowconfigure(0, weight=1)
         self.body = body
-        self.sidebar_width = 218
-        self.sidebar_x = 0
-        self.sidebar_terbuka = True
-        self.sidebar_animasi = None
+
+        self.sidebar_width = 224
         self.sidebar = ctk.CTkFrame(body, fg_color="#0B3550", corner_radius=0, width=self.sidebar_width)
-        self.sidebar.pack_propagate(False)
-        self.sidebar.place(x=0, y=0, relheight=1)
-        self.bind("<Escape>", lambda _: self.atur_sidebar(False))
+        self.sidebar.grid(row=0, column=0, sticky="ns")
+        self.sidebar.grid_propagate(False)
+
         bar = ctk.CTkFrame(self.sidebar, fg_color="transparent")
         bar.pack(fill="x", padx=16, pady=(16, 8))
-        ctk.CTkLabel(bar, text="Menu", text_color="white",
-                     font=ctk.CTkFont(size=21, weight="bold")).pack(side="left")
+        ctk.CTkLabel(bar, text="Navigasi", text_color="#9CC5D8",
+                     font=ctk.CTkFont(size=14, weight="bold")).pack(side="left")
+
         workspace = ctk.CTkFrame(body, fg_color="transparent")
         self.workspace = workspace
-        workspace.grid(row=0, column=0, sticky="nsew", padx=(24 + self.sidebar_width, 24), pady=16)
+        workspace.grid(row=0, column=1, sticky="nsew", padx=24, pady=16)
         workspace.grid_columnconfigure(0, weight=1)
         workspace.grid_rowconfigure(2, weight=1)
+
         self.judul = ctk.CTkLabel(workspace, font=ctk.CTkFont(size=32, weight="bold"), anchor="w")
         self.judul.grid(row=0, column=0, sticky="ew", padx=8)
         self.deskripsi = ctk.CTkLabel(workspace, text_color="#426176", anchor="w")
@@ -496,7 +600,6 @@ class App(ctk.CTk):
         self.dashboard = FrameDashboard(dashboard, self.vendor)
         self.dashboard.grid(row=0, column=0, sticky="nsew")
 
-        # Buat halaman aplikasi
         self.frame_buat = FrameBuatProyek(tab_1, self.vendor, on_proyek_dibuat=self.setelah_buat_proyek)
         self.frame_buat.grid(row=0, column=0, sticky="nsew")
 
@@ -523,22 +626,15 @@ class App(ctk.CTk):
         self.frame_kru = FrameKru(tab_kru, self.vendor, self.perbarui_progres)
         self.frame_kru.grid(row=0, column=0, sticky="nsew")
 
-        # Muat data awal untuk semua tab
         self.refresh_semua()
         self.buka_halaman("Dashboard")
 
     def buat_header(self):
         header = tk.Canvas(self, height=76, bg="#103752", highlightthickness=0)
         header.grid(row=0, column=0, sticky="ew")
-        self.tombol_menu = ctk.CTkButton(
-            header, text="Menu", width=88, height=36, corner_radius=8,
-            fg_color="#21506B", hover_color="#30637D", bg_color="#103752",
-            command=lambda: self.atur_sidebar(not self.sidebar_terbuka))
-        header.create_window(24, 38, window=self.tombol_menu, anchor="w")
-        header.create_text(132, 38, text="Operasional Event Organizer", anchor="w",
+        header.create_text(24, 38, text="Operasional Event Organizer", anchor="w",
                            fill="#FFFFFF", font=(self.ui_font, -18, "bold"))
 
-        # Semua bagian logo bergerak sebagai satu grup saat jendela diubah ukurannya.
         brand = dict(tags="brand")
         header.create_rectangle(0, 25, 30, 52, outline="#FFFFFF", width=2, **brand)
         for x in (7, 23):
@@ -561,30 +657,6 @@ class App(ctk.CTk):
             header.tag_lower("gradasi")
         header.bind("<Configure>", gradasi)
 
-    def atur_sidebar(self, buka):
-        if buka == self.sidebar_terbuka:
-            return
-        self.sidebar_terbuka = buka
-        if self.sidebar_animasi is not None:
-            self.after_cancel(self.sidebar_animasi)
-        start, awal = monotonic(), self.sidebar_x
-        tujuan = 0 if buka else -self.sidebar_width
-
-        def geser():
-            progres = min(1, (monotonic() - start) / .23)
-            bobot = 1 - (1 - progres)**3
-            self.sidebar_x = round(awal + (tujuan - awal)*bobot)
-            self.workspace.grid_configure(padx=(24 + self.sidebar_width + self.sidebar_x, 24))
-            self.sidebar.place(x=self.sidebar_x, y=0, relheight=1)
-            self.sidebar.lift()
-            if progres < 1:
-                self.sidebar_animasi = self.after(14, geser)
-            else:
-                self.sidebar_animasi = None
-                if not buka:
-                    self.sidebar.place_forget()
-        geser()
-
     def buka_halaman(self, nama):
         for label, (panel, tombol, deskripsi) in self.halaman.items():
             aktif = label == nama
@@ -599,18 +671,22 @@ class App(ctk.CTk):
             self.dashboard.refresh()
         if nama == "Kru & Lapangan":
             self.frame_kru.refresh()
+        if nama == "Kelola Paket":
+            self.frame_paket.refresh()
 
     def perbarui_progres(self):
         self.frame_checklist.refresh()
         self.frame_daftar.refresh()
 
     def refresh_semua(self):
+        self.dashboard.refresh()
         self.frame_kru.refresh()
         self.frame_daftar.refresh()
         self.frame_keuangan.refresh()
         self.frame_checklist.refresh()
 
     def setelah_buat_proyek(self, id_proyek_baru):
+        self.dashboard.refresh()
         self.frame_kru.refresh(pid=id_proyek_baru)
         self.frame_daftar.refresh()
         self.frame_keuangan.refresh(pilih_id=id_proyek_baru)
