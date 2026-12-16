@@ -225,23 +225,28 @@ class VendorEO:
             raise ValueError("Checklist tersedia setelah pesanan dikonfirmasi.")
         return pesanan.get_todo_list()
 
-    def tambah_tugas(self, id_pesanan, judul, tenggat, keterangan, divisi=(), penting=False):
+    def tambah_tugas(self, id_pesanan, judul, tenggat, keterangan="", divisi=(), jam="", penting=False):
         judul = teks_wajib(judul, "Judul tugas")
         tenggat = sebagai_tanggal(tenggat)
         daftar = self.checklist(id_pesanan)
+        divisi = tuple(divisi)
         if any(nama not in DIVISI for nama in divisi):
             raise ValueError("Divisi tidak dikenal.")
-        daftar.tambah_tugas(
-            Tugas(
-                daftar.id_baru(),
-                judul,
-                tenggat,
-                keterangan,
-                divisi=tuple(divisi),
-                penting=bool(penting),
-            )
+        kru_proyek = self.pesanan[id_pesanan].kru
+        id_kru = next((kru.id for kru in kru_proyek.values() if kru.divisi in divisi), 0)
+        tugas = Tugas(
+            daftar.id_baru(),
+            judul,
+            tenggat,
+            keterangan,
+            divisi=divisi,
+            id_kru=id_kru,
+            jam=jam,
+            penting=bool(penting),
         )
+        daftar.tambah_tugas(tugas)
         self._simpan(self.penyimpanan.simpan_tugas, self.pesanan)
+        return tugas
 
     def tandai_selesai(self, id_pesanan, tugas_id):
         self.checklist(id_pesanan).tandai_selesai(tugas_id)
@@ -313,34 +318,3 @@ class VendorEO:
                 raise ValueError("Biaya tambahan tidak boleh negatif.")
             total += biaya
         return total
-
-    def tambah_tugas(self, id_pesanan, judul, tenggat, keterangan="", divisi=(), jam="", penting=False):
-        pesanan = self.ambil_pesanan(id_pesanan)
-        if not judul or not judul.strip():
-            raise ValueError("Judul tugas tidak boleh kosong.")
-
-        # Otomatis cari id_kru yang divisinya cocok dengan divisi tugas
-        id_kru_otomatis = 0
-        if divisi and hasattr(pesanan, "kru"):
-            for kru in pesanan.kru.values():
-                if kru.divisi in divisi:
-                    id_kru_otomatis = kru.id
-                    break
-
-        todo = pesanan.get_todo_list()
-        id_baru = max((t.id for t in todo.get_daftar_tugas()), default=0) + 1
-
-        tugas_baru = Tugas(
-            id=id_baru,
-            judul=judul.strip(),
-            tenggat=tenggat,
-            keterangan=keterangan,
-            selesai=False,
-            divisi=tuple(divisi),
-            id_kru=id_kru_otomatis,
-            jam=jam,
-            penting=penting,
-        )
-        todo.tambah_tugas(tugas_baru)
-        self._simpan()
-        return tugas_baru
